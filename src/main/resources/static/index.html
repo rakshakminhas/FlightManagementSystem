@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORBIT // Flight Operations</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">OR</div>
+      <div class="brand-text">ORBIT <span>/// FLIGHT OPS</span></div>
+    </div>
+    <div class="clock" id="clock">--:--:--</div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-view="board">Departure Board</div>
+    <div class="tab" data-view="manage">Manage Flights</div>
+    <div class="tab" data-view="book">Book Ticket</div>
+    <div class="tab" data-view="bookings">My Bookings</div>
+    <div class="tab" data-view="track">Live Tracking</div>
+  </div>
+
+  <!-- BOARD VIEW -->
+  <div class="view active" id="view-board">
+    <h2 class="section-title">All Flights</h2>
+    <div class="board">
+      <div class="board-head">
+        <span>Flight</span><span>Origin</span><span>Destination</span><span>Gate</span><span>Departs</span><span>Status</span><span></span>
+      </div>
+      <div id="board-body"></div>
+    </div>
+  </div>
+
+  <!-- MANAGE VIEW -->
+  <div class="view" id="view-manage">
+    <div class="grid-2">
+      <div>
+        <h2 class="section-title">Flight Roster</h2>
+        <div class="board">
+          <div class="board-head" style="grid-template-columns:100px 1fr 90px 90px 40px;">
+            <span>Flight</span><span>Route</span><span>Seats</span><span>Status</span><span></span>
+          </div>
+          <div id="manage-body"></div>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-title">Add New Flight</h2>
+        <div class="card">
+          <div class="field-row">
+            <div><label>Flight No.</label><input id="f-no" placeholder="OR 610"></div>
+            <div><label>Aircraft</label><input id="f-aircraft" placeholder="A320neo"></div>
+          </div>
+          <div class="field-row">
+            <div><label>Origin City</label><input id="f-origin" placeholder="Delhi"></div>
+            <div><label>Origin Code</label><input id="f-origin-code" placeholder="DEL" maxlength="4"></div>
+          </div>
+          <div class="field-row">
+            <div><label>Destination City</label><input id="f-dest" placeholder="Singapore"></div>
+            <div><label>Dest Code</label><input id="f-dest-code" placeholder="SIN" maxlength="4"></div>
+          </div>
+          <div class="field-row">
+            <div><label>Departure</label><input id="f-depart" type="datetime-local"></div>
+            <div><label>Arrival</label><input id="f-arrive" type="datetime-local"></div>
+          </div>
+          <div class="field-row">
+            <div><label>Gate</label><input id="f-gate" placeholder="A12"></div>
+            <div><label>Total Seats</label><input id="f-seats" type="number" value="180" min="1"></div>
+          </div>
+          <div class="field-row">
+            <div><label>Price (USD)</label><input id="f-price" type="number" value="240" min="0"></div>
+          </div>
+          <button class="btn btn-primary btn-block" onclick="addFlight()">+ Add Flight</button>
+          <div id="add-flight-error" class="error-text"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOK VIEW -->
+  <div class="view" id="view-book">
+    <div class="grid-2">
+      <div>
+        <h2 class="section-title">Select Flight</h2>
+        <div class="card">
+          <label>Flight</label>
+          <select id="b-flight" onchange="renderBookPreview()"></select>
+          <div id="book-preview" style="margin-top:16px;"></div>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-title">Passenger Details</h2>
+        <div class="card">
+          <label>Full Name</label>
+          <input id="b-name" placeholder="Jordan Rivera" style="margin-bottom:12px;">
+          <label>Passport / ID No.</label>
+          <input id="b-passport" placeholder="P1234567" style="margin-bottom:12px;">
+          <label>Seats</label>
+          <input id="b-seats" type="number" value="1" min="1" style="margin-bottom:12px;">
+          <button class="btn btn-primary btn-block" onclick="bookTicket()">Confirm Booking</button>
+          <div id="book-result"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOKINGS VIEW -->
+  <div class="view" id="view-bookings">
+    <h2 class="section-title">My Bookings</h2>
+    <div class="booking-list" id="bookings-list"></div>
+  </div>
+
+  <!-- TRACK VIEW -->
+  <div class="view" id="view-track">
+    <h2 class="section-title">Live Flight Tracking</h2>
+    <div class="track-select">
+      <label>Choose Flight</label>
+      <select id="t-flight" onchange="renderTrack()"></select>
+    </div>
+    <div id="track-card-wrap"></div>
+  </div>
+
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
